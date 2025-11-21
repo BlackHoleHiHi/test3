@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Management App (Axios CRUD)</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+</head>
+<body>
+
+    <div id="loadingOverlay" class="hidden">
+        <div class="spinner"></div>
+        <p>Loading data...</p>
+    </div>
+
+    <div class="container">
+        <h1>User Management System</h1>
+
+        <div class="card form-section">
+            <h3 id="formTitle">Add New User</h3>
+            <form id="userForm" onsubmit="event.preventDefault(); handleSave();">
+                <input type="hidden" id="userId">
+                <div class="form-group">
+                    <input type="text" id="name" placeholder="Full Name" required>
+                    <input type="email" id="email" placeholder="Email Address" required>
+                    <input type="text" id="phone" placeholder="Phone Number" required>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Save User</button>
+                    <button type="button" class="btn btn-secondary" onclick="resetForm()">Cancel</button>
+                </div>
+            </form>
+        </div>
+
+        <div class="card list-section">
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Search by name..." oninput="handleSearch()">
+            </div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th style="text-align: center;">Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody">
+                    </tbody>
+            </table>
+
+            <div class="pagination" id="paginationControls">
+                <button class="btn btn-sm" onclick="changePage(-1)">Prev</button>
+                <span id="pageInfo">Page 1</span>
+                <button class="btn btn-sm" onclick="changePage(1)">Next</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
